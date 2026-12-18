@@ -1,26 +1,133 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-terra: #c4572e;
+  --color-terra-d: #a2441f;
+  --color-sand: #f3e9dc;
+  --color-sand-2: #e9dac5;
+  --color-ink: #22150f;
+  --color-mute: #6b5a4e;
+  --color-sage: #7b8b6f;
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --animate-ticker: ticker 40s linear infinite;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes ticker {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
   }
 }
 
+@utility cond {
+  font-stretch: 68%;
+  font-weight: 800;
+  letter-spacing: -0.005em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+@utility btn {
+  display: inline-block;
+  cursor: pointer;
+  border: 0;
+  border-radius: 40px;
+  background: var(--color-ink);
+  padding: 15px 26px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--color-sand);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--color-terra);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-terra);
+    outline-offset: 3px;
+  }
+}
+
+@utility btn-terra {
+  background: var(--color-terra);
+  color: #fff;
+
+  &:hover {
+    background: var(--color-terra-d);
+  }
+
+  &:focus-visible {
+    outline-color: var(--color-ink);
+  }
+}
+
+.logo-mark {
+  position: relative;
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: var(--color-terra);
+}
+
+.logo-mark::after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  bottom: -2px;
+  left: -4px;
+  height: 16px;
+  background: var(--color-ink);
+  clip-path: polygon(
+    0 100%,
+    0 60%,
+    22% 20%,
+    38% 55%,
+    60% 0,
+    82% 50%,
+    100% 30%,
+    100% 100%
+  );
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--color-sand);
+  color: var(--color-ink);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-terra);
+  outline-offset: 3px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--color-terra);
+}
+
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--color-terra);
+  outline-offset: 4px;
+}
+
+@media (max-width: 560px) {
+  .nav-cta {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
 }
